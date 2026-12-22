@@ -47,8 +47,6 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 3. Concluir dashboard, filtros por período e relatórios exportáveis.
 4. Implementar gestão de perfil, membros e convites com validação no servidor.
 5. Implantar a Edge Function `vytron-ai`, configurar o segredo `OPENAI_API_KEY` no Supabase e testar a IA com dados fictícios.\n6. Adicionar limites de uso por usuário/empresa, monitoramento e controles de custo para a IA.\n7. Configurar SMTP, recuperação de conta, auditoria, backups e monitoramento.\n8. Migrar para hospedagem com backend protegido e executar testes de segurança antes de produção.
-6. Configurar SMTP, recuperação de conta, auditoria, backups e monitoramento.
-7. Migrar para hospedagem com backend protegido e executar testes de segurança antes de produção.
 
 ## Ambiente local
 

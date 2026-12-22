@@ -87,7 +87,7 @@ alter table public.opportunities enable row level security;
 alter table public.financial_transactions enable row level security;
 alter table public.tasks enable row level security;
 
-create policy companies_select_member on public.companies for select to authenticated using(public.is_company_member(id));
+create policy companies_select_member on public.companies for select to authenticated using(owner_id=(select auth.uid()) or public.is_company_member(id));
 create policy companies_insert_owner on public.companies for insert to authenticated with check(owner_id=(select auth.uid()));
 create policy companies_update_admin on public.companies for update to authenticated using(public.has_company_role(id,array['owner','admin']::public.member_role[])) with check(public.has_company_role(id,array['owner','admin']::public.member_role[]));
 
@@ -120,3 +120,11 @@ create policy tasks_update_member on public.tasks for update to authenticated us
 create policy tasks_delete_admin on public.tasks for delete to authenticated using(public.has_company_role(company_id,array['owner','admin']::public.member_role[]));
 
 -- No anonymous access and no public write policies.
+
+-- Explicit privileges for the authenticated role; RLS remains the row-level gate.
+grant select, insert, update on public.companies to authenticated;
+grant select, insert on public.company_members to authenticated;
+grant select, insert, update, delete on public.customers to authenticated;
+grant select, insert, update, delete on public.opportunities to authenticated;
+grant select, insert, update, delete on public.financial_transactions to authenticated;
+grant select, insert, update, delete on public.tasks to authenticated;

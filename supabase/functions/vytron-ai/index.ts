@@ -107,6 +107,24 @@ Deno.serve(async (req: Request) => {
       tasks_overdue: overdue,
     };
 
+    // Consume the monthly plan quota atomically in Postgres before calling the provider.
+    // Fail closed if the quota migration is missing or the server cannot verify usage.
+    const { data: quota, error: quotaError } = await supabase.rpc("consume_ai_request", {
+      target_company: companyId,
+    });
+    if (quotaError || !quota || typeof quota.allowed !== "boolean") {
+      console.error("VYTRON AI quota check failed:", quotaError?.message || "invalid response");
+      return json({ error: "Não foi possível validar o limite mensal de IA. Tente novamente mais tarde." }, 503);
+    }
+    if (!quota.allowed) {
+      return json({
+        error: quota.reason === "subscription_inactive"
+          ? "A avaliação ou assinatura deste workspace expirou. Consulte Planos e assinaturas."
+          : "O limite mensal de solicitações de IA deste plano foi atingido.",
+        usage: { used: quota.used, monthly_limit: quota.monthly_limit },
+      }, 429);
+    }
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     let aiResponse: Response;

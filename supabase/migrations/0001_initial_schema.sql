@@ -70,6 +70,16 @@ as $$ select exists(select 1 from public.company_members m where m.company_id=ta
 create or replace function public.has_company_role(target_company uuid, allowed public.member_role[])
 returns boolean language sql stable security definer set search_path=''
 as $$ select exists(select 1 from public.company_members m where m.company_id=target_company and m.user_id=(select auth.uid()) and m.role=any(allowed)); $$;
+-- Restrict direct RPC execution of SECURITY DEFINER helpers.
+-- RLS policies still call these functions for authenticated requests.
+revoke all on function public.is_company_member(uuid) from public, anon, authenticated;
+revoke all on function public.has_company_role(uuid, public.member_role[]) from public, anon, authenticated;
+grant execute on function public.is_company_member(uuid) to authenticated;
+grant execute on function public.has_company_role(uuid, public.member_role[]) to authenticated;
+
+-- Trigger-only helper; it does not need direct API execution.
+revoke all on function public.set_updated_at() from public, anon, authenticated;
+
 create or replace function public.set_updated_at()
 returns trigger language plpgsql set search_path=''
 as $$ begin new.updated_at=now(); return new; end; $$;

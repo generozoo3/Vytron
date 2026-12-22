@@ -76,7 +76,7 @@
         <hr><h2>Seus workspaces</h2><div class="vy-company-list" id="vyCompanyList"></div>
       </div>
       <p class="vy-auth-feedback" id="vyAuthFeedback" role="status" aria-live="polite"></p>
-      <p><strong>Privacidade:</strong> os dados empresariais são separados por empresa no banco. Os módulos ainda serão conectados a essas tabelas nas próximas etapas.</p>
+      <p><strong>Privacidade:</strong> os dados empresariais são separados por empresa no banco. CRM, Financeiro e Operações estão em integração inicial e precisam de testes antes de usar informações reais.</p>
     </section>`;
   document.body.appendChild(modal);
 
@@ -207,7 +207,9 @@
     const { data, error } = await client.auth.signUp({ email: email.value.trim(), password: password.value });
     button.disabled = false;
     if (error) {
-      feedback.textContent = "Não foi possível criar a conta. Verifique as configurações de autenticação.";
+      // Supabase Auth returns a user-facing message (e.g. duplicate account,
+      // provider disabled, or password policy). Show it so setup can be diagnosed.
+      feedback.textContent = "Cadastro não concluído: " + error.message;
       console.warn("VYTRON sign-up:", error.message);
       return;
     }

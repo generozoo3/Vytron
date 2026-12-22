@@ -60,7 +60,6 @@
   const email = modal.querySelector("#vyAuthEmail");
   const password = modal.querySelector("#vyAuthPassword");
   const close = () => { modal.hidden = true; };
-  trigger.addEventListener("click", () => { modal.hidden = false; feedback.textContent = ""; });
   modal.querySelector(".vy-auth-close").addEventListener("click", close);
   modal.addEventListener("click", event => { if (event.target === modal) close(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });

@@ -17,7 +17,7 @@ for (const path of ["../supabase-auth.js", "../vytron-data.js", "../supabase-con
 
 try {
   const html = read("../index.html");
-  const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
     .map((match) => match[1])
     .filter((source) => source.trim());
   for (const [index, source] of inlineScripts.entries()) {
@@ -36,12 +36,12 @@ const hardening = read("../supabase/migrations/0002_security_hardening.sql");
 
 for (const [label, ok] of [
   ["Auth usa Supabase signInWithPassword", auth.includes("signInWithPassword")],
-  ["Auth confirma e-mail antes de onboarding sem sessão", auth.includes("Verifique seu e-mail para confirmar")],
+  ["Auth informa a confirmação de e-mail", auth.includes("Verifique seu e-mail para confirmar")],
   ["Dados filtrados pelo company_id", data.includes('.eq("company_id", companyId)')],
   ["Cache isolado por workspace", data.includes("prepareWorkspaceCache(companyId)")],
-  ["IA exige JWT válido", ai.includes('supabase.auth.getUser(jwt)')],
+  ["IA exige JWT válido", ai.includes("supabase.auth.getUser(jwt)")],
   ["IA verifica associação ao workspace", ai.includes('.eq("user_id", authData.user.id)')],
-  ["IA não usa service_role", !ai.includes("SERVICE_ROLE") && !ai.includes("service_role")],
+  ["IA não contém chave service_role", !ai.includes("SERVICE_ROLE") && !ai.includes("service_role")],
   ["Tabelas principais ativam RLS", ["companies", "company_members", "customers", "opportunities", "financial_transactions", "tasks"].every((name) => schema.includes("alter table public." + name + " enable row level security"))],
   ["Helpers privados de segurança existem", hardening.includes("private.is_company_member") && hardening.includes("private.has_company_role")],
 ]) {
@@ -50,9 +50,9 @@ for (const [label, ok] of [
 }
 
 if (failures.length) {
-  console.error("\\nFalhas encontradas:");
+  console.error("\nFalhas encontradas:");
   for (const item of failures) console.error("✗ " + item);
   process.exitCode = 1;
 } else {
-  console.log("\\nVerificações estáticas concluídas.");
+  console.log("\nVerificações estáticas concluídas.");
 }

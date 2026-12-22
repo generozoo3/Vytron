@@ -44,3 +44,11 @@ A migração permite que uma conta autenticada crie uma empresa com owner_id igu
 
 ## Segurança
 Esta migração é uma fundação inicial, não uma certificação nem um produto pronto para produção. As políticas precisam ser testadas antes de guardar dados reais.
+
+
+## Integração inicial de autenticação
+- O frontend carrega Supabase JS v2 pelo CDN.
+- `supabase-config.js` contém somente a URL do projeto e a publishable key, que é destinada ao uso público no navegador.
+- `supabase-auth.js` adiciona cadastro por e-mail/senha, login, estado de sessão e saída.
+- A autenticação precisa ser testada no projeto Supabase. Se a confirmação de e-mail estiver habilitada, a pessoa deverá confirmar o endereço antes de entrar.
+- O login não significa que o onboarding da empresa ou a sincronização dos módulos já estejam concluídos. CRM, financeiro e tarefas continuam em armazenamento local até a próxima integração.

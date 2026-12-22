@@ -49,6 +49,7 @@ Esta migração é uma fundação inicial, não uma certificação nem um produt
 ## Integração inicial de autenticação
 - O frontend carrega Supabase JS v2 pelo CDN.
 - `supabase-config.js` contém somente a URL do projeto e a publishable key, que é destinada ao uso público no navegador.
-- `supabase-auth.js` adiciona cadastro por e-mail/senha, login, estado de sessão e saída.
+- `supabase-auth.js` adiciona cadastro por e-mail/senha, login, estado de sessão, saída e onboarding inicial para criar/selecionar uma empresa.
 - A autenticação precisa ser testada no projeto Supabase. Se a confirmação de e-mail estiver habilitada, a pessoa deverá confirmar o endereço antes de entrar.
-- O login não significa que o onboarding da empresa ou a sincronização dos módulos já estejam concluídos. CRM, financeiro e tarefas continuam em armazenamento local até a próxima integração.
+- O onboarding inicial permite criar e selecionar um workspace/empresa e registra o proprietário em `company_members`. A seleção ativa fica guardada apenas no navegador.
+- O login e o onboarding não significam que a sincronização dos módulos já esteja concluída. CRM, financeiro e tarefas continuam em armazenamento local até a próxima integração.

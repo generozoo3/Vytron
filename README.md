@@ -17,7 +17,7 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 ## Banco de dados e migrações
 
 - `supabase/migrations/0001_initial_schema.sql`: empresas, membros, clientes, oportunidades, lançamentos financeiros, tarefas, índices, timestamps e políticas RLS.
-- `supabase/migrations/0002_security_hardening.sql`: move helpers `SECURITY DEFINER` para o schema `private`, atualiza as políticas e adiciona índices.\n- `supabase/migrations/0003_saas_subscription_foundation.sql`: catálogo de planos, assinatura START de avaliação e consultas privadas de recursos/limites.\n- `supabase/migrations/0004_monthly_ai_quota.sql`: contador mensal por workspace e RPC atômica que valida associação, assinatura e limite antes de permitir uma solicitação de IA.
+- `supabase/migrations/0002_security_hardening.sql`: move helpers `SECURITY DEFINER` para o schema `private`, atualiza as políticas e adiciona índices.\n- `supabase/migrations/0003_saas_subscription_foundation.sql`: catálogo de planos, assinatura START de avaliação e consultas privadas de recursos/limites.\n- `supabase/migrations/0004_monthly_ai_quota.sql`: contador mensal por workspace e RPC atômica que valida associação, assinatura e limite antes de permitir uma solicitação de IA.\n- `supabase/migrations/0005_company_member_limits.sql`: trigger no banco que impede ultrapassar o limite de membros do plano, inclusive em inserções simultâneas.
 - As migrações foram executadas no projeto Supabase, conforme o retorno de sucesso compartilhado durante a configuração.
 - Não executar novamente a migração 0001 em um banco já inicializado.
 
@@ -64,7 +64,7 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 2. Testar autenticação e confirmação de e-mail com a URL de produção.
 3. Testar operações de CRM, financeiro e tarefas em um workspace de teste.
 4. Implementar checkout, webhook assinado e gestão de assinatura no servidor, com um provedor de pagamentos adequado.
-5. Conectar os limites de usuários e IA aos fluxos reais e bloquear recursos no servidor, não apenas esconder botões.
+5. Criar e testar o fluxo seguro de convites/gestão de membros; o banco já bloqueia inserções acima do limite do plano.
 6. Implementar gestão de perfil, membros e convites com validação no servidor.
 7. Validar o contador mensal de IA em ambiente de teste, incluindo concorrência, expiração de avaliação e troca de mês.\n8. Adicionar monitoramento e controles de custo para a IA.
 8. Configurar SMTP, recuperação de conta, auditoria e backups.

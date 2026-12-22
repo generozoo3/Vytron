@@ -98,6 +98,7 @@ as $$
     from public.company_subscriptions s
     join public.subscription_plans p on p.code = s.plan_code
     where s.company_id = target_company
+      and private.is_company_member(target_company)
       and s.status in ('active','trialing')
       and (s.status = 'active' or s.trial_ends_at > now())
       and coalesce((p.features ->> feature_key)::boolean, false)

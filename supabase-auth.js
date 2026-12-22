@@ -140,6 +140,22 @@
     ).join("");
   }
 
+  function friendlyAuthError(error, action = "login") {
+    const message = String(error?.message || "").toLowerCase();
+    if (message.includes("rate limit") || message.includes("email rate")) {
+      return "O serviço de e-mail atingiu o limite temporário de envios. Aguarde antes de tentar novamente. Para uso contínuo, será necessário configurar um SMTP próprio no Supabase.";
+    }
+    if (message.includes("invalid login credentials")) {
+      return "E-mail ou senha incorretos. Confira os dados e tente novamente.";
+    }
+    if (message.includes("email not confirmed")) {
+      return "Confirme seu endereço de e-mail pelo link enviado antes de entrar.";
+    }
+    return action === "signup"
+      ? "Não foi possível criar a conta agora. Confira o e-mail e as configurações de autenticação do Supabase."
+      : "Não foi possível entrar. Confira os dados e as configurações de autenticação.";
+  }
+
   function escapeText(value) {
     return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
   }
@@ -185,7 +201,7 @@
     const { error } = await client.auth.signInWithPassword({ email: email.value.trim(), password: password.value });
     submit.disabled = false;
     if (error) {
-      feedback.textContent = "Não foi possível entrar: " + error.message;
+      feedback.textContent = friendlyAuthError(error, "login");
       console.warn("VYTRON sign-in:", error.message);
       return;
     }
@@ -215,7 +231,7 @@
     if (error) {
       // Supabase Auth returns a user-facing message (e.g. duplicate account,
       // provider disabled, or password policy). Show it so setup can be diagnosed.
-      feedback.textContent = "Cadastro não concluído: " + error.message;
+      feedback.textContent = "Cadastro não concluído: " + friendlyAuthError(error, "signup");
       console.warn("VYTRON sign-up:", error.message);
       return;
     }

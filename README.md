@@ -24,7 +24,7 @@ A migração permite que uma conta autenticada crie uma empresa com owner_id igu
 - `0001_initial_schema.sql`: cria a estrutura inicial e as políticas RLS.
 - `0002_security_hardening.sql`: move as funções auxiliares `SECURITY DEFINER` para o schema `private`, atualiza as políticas que as utilizam e adiciona índices para chaves estrangeiras.
 - Em um projeto novo, aplique as migrações em ordem (`0001` e depois `0002`).
-- Se `0001` já foi executada neste projeto Supabase, aplique somente `0002` no SQL Editor. Não execute `0001` novamente.
+- Se `0001` já foi executada neste projeto Supabase, aplique somente `0002` no SQL Editor. Não execute `0001` novamente. A versão atual de `0002` pode ser reaplicada para corrigir a permissão de execução das funções privadas de RLS.
 
 ## Preparação do ambiente
 1. Crie um projeto Supabase separado para desenvolvimento.

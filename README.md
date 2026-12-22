@@ -41,6 +41,8 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 - A Edge Function usa o JWT do usuário e RLS; não usa `service_role`.
 - A IA envia ao provedor somente totais financeiros e contagens por etapa/tarefas, sem nomes de clientes, títulos de oportunidades ou descrições de tarefas.
 - A Edge Function valida o tamanho e o formato da solicitação, verifica a associação do usuário ao workspace e encerra chamadas ao provedor após 25 segundos. Isso reduz riscos de abuso e espera excessiva, mas não substitui limites de uso por conta.
+- A análise por IA consulta até 1.000 registros por módulo; se algum módulo ultrapassar esse limite, a função interrompe a análise em vez de apresentar totais silenciosamente incompletos.
+- `scripts/check-project.mjs` executa verificações estáticas sem dependências externas. O workflow `.github/workflows/quality.yml` executa essas verificações em branches `dev/**` e em pull requests para `main`; ele não publica o site.
 - O cache local de CRM, financeiro e tarefas é limpo ao trocar de workspace ou sair da conta, evitando que registros antigos apareçam enquanto os dados da nova empresa são carregados.
 - Para ativar a IA, implantar `supabase/functions/vytron-ai/index.ts` no projeto Supabase e configurar `OPENAI_API_KEY` como secret da Edge Function. Nunca colocar essa chave no GitHub, no frontend, em mensagens ou em `supabase-config.js`.
 - A chamada à IA pode gerar custos no provedor; configurar limites e acompanhar uso antes de disponibilizar para outras pessoas.
@@ -56,6 +58,10 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 5. Adicionar limites de uso por usuário/empresa, monitoramento e controles de custo para a IA.
 6. Configurar SMTP, recuperação de conta, auditoria e backups.
 7. Executar testes de segurança e revisão antes de produção.
+
+## Verificações locais
+
+Com Node.js 22 ou superior, execute `node scripts/check-project.mjs` na raiz do repositório. O script valida a sintaxe dos arquivos JavaScript, os scripts inline do HTML e alguns contratos essenciais de autenticação, isolamento por workspace e RLS. Essas verificações são estáticas e não substituem testes reais no Supabase.
 
 ## Ambiente local
 

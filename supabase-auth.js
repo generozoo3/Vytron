@@ -185,7 +185,7 @@
     const { error } = await client.auth.signInWithPassword({ email: email.value.trim(), password: password.value });
     submit.disabled = false;
     if (error) {
-      feedback.textContent = "Não foi possível entrar. Confira os dados e as configurações de autenticação.";
+      feedback.textContent = "Não foi possível entrar: " + error.message;
       console.warn("VYTRON sign-in:", error.message);
       return;
     }

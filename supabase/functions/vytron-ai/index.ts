@@ -68,11 +68,11 @@ Deno.serve(async (req: Request) => {
     // Customer names, opportunity titles, task descriptions and identifiers are excluded.
     const [financeResult, opportunitiesResult, tasksResult] = await Promise.all([
       supabase.from("financial_transactions").select("amount,kind")
-        .eq("company_id", companyId).limit(500),
+        .eq("company_id", companyId).limit(1001),
       supabase.from("opportunities").select("stage")
-        .eq("company_id", companyId).limit(500),
+        .eq("company_id", companyId).limit(1001),
       supabase.from("tasks").select("is_completed,due_date")
-        .eq("company_id", companyId).limit(500),
+        .eq("company_id", companyId).limit(1001),
     ]);
     const dataError = financeResult.error || opportunitiesResult.error || tasksResult.error;
     if (dataError) return json({ error: "Não foi possível ler os indicadores deste workspace. Confira as migrações e permissões." }, 400);
@@ -80,6 +80,13 @@ Deno.serve(async (req: Request) => {
     const finance = financeResult.data || [];
     const opportunities = opportunitiesResult.data || [];
     const tasks = tasksResult.data || [];
+    // Never produce apparently exact KPIs from silently truncated query results.
+    // Fetch one row beyond the supported ceiling so the UI can report the limitation.
+    if (finance.length > 1000 || opportunities.length > 1000 || tasks.length > 1000) {
+      return json({
+        error: "Este workspace tem mais de 1.000 registros em um dos módulos. A análise por IA foi pausada para evitar indicadores incompletos."
+      }, 422);
+    }
     const revenue = finance.filter((x) => x.kind === "income").reduce((s, x) => s + Number(x.amount || 0), 0);
     const expenses = finance.filter((x) => x.kind === "expense").reduce((s, x) => s + Number(x.amount || 0), 0);
     const stages: Record<string, number> = {};

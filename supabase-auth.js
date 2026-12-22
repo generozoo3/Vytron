@@ -204,7 +204,13 @@
     }
     button.disabled = true;
     feedback.textContent = "Criando conta…";
-    const { data, error } = await client.auth.signUp({ email: email.value.trim(), password: password.value });
+    const { data, error } = await client.auth.signUp({
+      email: email.value.trim(),
+      password: password.value,
+      options: {
+        emailRedirectTo: "https://generozoo3.github.io/Vytron/"
+      }
+    });
     button.disabled = false;
     if (error) {
       // Supabase Auth returns a user-facing message (e.g. duplicate account,

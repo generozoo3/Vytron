@@ -49,15 +49,26 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 - Ainda não há auditoria completa, política de backup operacional, monitoramento, recuperação de conta testada ou revisão independente de segurança.
 - Não usar dados pessoais ou financeiros reais até concluir os testes e a revisão de segurança.
 
+## Assinaturas SaaS (fundação em desenvolvimento)
+
+- Planos iniciais cadastrados: START (R$ 49,90), BUSINESS (R$ 149,90) e ENTERPRISE (R$ 399,90). Valores são hipóteses e precisam de validação de custos e mercado antes de qualquer oferta.
+- Novos workspaces recebem um registro START em período de avaliação de 14 dias.
+- O catálogo e a assinatura são somente leitura para usuários autenticados; alterações de plano devem passar por um fluxo confiável no servidor.
+- Helpers privados consultam recursos e limites por empresa, respeitando associação ao workspace e validade do período de avaliação.
+- Esta é somente a fundação do banco. Ainda não há checkout, cobrança recorrente, webhook, cancelamento automatizado, medição mensal de uso ou bloqueio de funcionalidades conectado à interface. Não anunciar nem cobrar planos ainda.
+- A migração 0003 ainda depende de revisão e execução manual no Supabase de desenvolvimento. Não reaplicar migrações anteriores.
+
 ## Próximas etapas
 
 1. Implantar a Edge Function `vytron-ai` e configurar a chave privada do provedor como secret no Supabase.
 2. Testar autenticação e confirmação de e-mail com a URL de produção.
 3. Testar operações de CRM, financeiro e tarefas em um workspace de teste.
-4. Implementar gestão de perfil, membros e convites com validação no servidor.
-5. Adicionar limites de uso por usuário/empresa, monitoramento e controles de custo para a IA.
-6. Configurar SMTP, recuperação de conta, auditoria e backups.
-7. Executar testes de segurança e revisão antes de produção.
+4. Implementar checkout, webhook assinado e gestão de assinatura no servidor, com um provedor de pagamentos adequado.
+5. Conectar os limites de usuários e IA aos fluxos reais e bloquear recursos no servidor, não apenas esconder botões.
+6. Implementar gestão de perfil, membros e convites com validação no servidor.
+7. Adicionar medição mensal de uso, monitoramento e controles de custo para a IA.
+8. Configurar SMTP, recuperação de conta, auditoria e backups.
+9. Executar testes de segurança e revisão antes de produção.
 
 ## Verificações locais
 

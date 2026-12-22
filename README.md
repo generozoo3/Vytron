@@ -20,9 +20,15 @@ O arquivo supabase/migrations/0001_initial_schema.sql cria empresas, membros, cl
 
 A migração permite que uma conta autenticada crie uma empresa com owner_id igual ao próprio usuário e insira sua primeira associação como owner. O convite de outros membros deve ser implementado no servidor, com validação de permissões; não abrir uma política pública de autoatribuição de papéis.
 
+## Migrações
+- `0001_initial_schema.sql`: cria a estrutura inicial e as políticas RLS.
+- `0002_security_hardening.sql`: move as funções auxiliares `SECURITY DEFINER` para o schema `private`, atualiza as políticas que as utilizam e adiciona índices para chaves estrangeiras.
+- Em um projeto novo, aplique as migrações em ordem (`0001` e depois `0002`).
+- Se `0001` já foi executada neste projeto Supabase, aplique somente `0002` no SQL Editor. Não execute `0001` novamente.
+
 ## Preparação do ambiente
 1. Crie um projeto Supabase separado para desenvolvimento.
-2. Abra o SQL Editor e revise/aplique a migração inicial.
+2. Abra o SQL Editor e revise/aplique as migrações na ordem indicada acima.
 3. Configure autenticação por e-mail e as políticas do projeto.
 4. Para desenvolvimento local, use variáveis em .env.local (não versionado): SUPABASE_URL e SUPABASE_ANON_KEY.
 5. Nunca use a chave service_role no navegador ou neste repositório.

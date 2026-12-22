@@ -25,7 +25,7 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 
 - `index.html`: interface, navegação, módulos, indicadores e exportação.
 - `supabase-config.js`: URL do projeto e publishable key pública.
-- `supabase-auth.js`: autenticação, sessão, criação e seleção de workspace.
+- `supabase-auth.js`: autenticação, sessão, criação e seleção de workspace, com mensagens mais claras para erros de login, confirmação e limite temporário de e-mail.
 - `vytron-data.js`: leitura e gravação de CRM, financeiro e tarefas no Supabase.
 - `supabase/functions/vytron-ai/index.ts`: Edge Function autenticada da IA.
 - `supabase/migrations/`: estrutura do banco e políticas de segurança.

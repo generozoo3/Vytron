@@ -11,7 +11,8 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 - CRM, lançamentos financeiros e tarefas possuem integração inicial com tabelas Supabase.
 - A visão geral e os relatórios calculam indicadores a partir dos registros carregados do workspace ativo.
 - O navegador mantém um cache temporário dos registros para renderizar os módulos; o banco Supabase é a fonte de sincronização.
-- O módulo de Inteligência IA ainda é uma estrutura visual, sem modelo de IA conectado.
+- O módulo Inteligência IA apresenta insights operacionais determinísticos calculados no navegador a partir dos registros carregados; ainda não usa um modelo generativo.
+- Configurações mostra o workspace e as associações de papel carregadas na sessão, com ação para solicitar nova sincronização dos dados.
 
 ## Banco de dados e migrações
 
@@ -45,7 +46,7 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 2. Testar operações de CRM, financeiro e tarefas em um workspace de teste.
 3. Concluir dashboard, filtros por período e relatórios exportáveis.
 4. Implementar gestão de perfil, membros e convites com validação no servidor.
-5. Implementar o módulo de Inteligência IA com backend e limites de uso.
+5. Conectar um modelo de IA ao módulo de Inteligência IA por backend seguro, com limites de uso, proteção de dados e confirmação explícita antes de enviar conteúdo empresarial.
 6. Configurar SMTP, recuperação de conta, auditoria, backups e monitoramento.
 7. Migrar para hospedagem com backend protegido e executar testes de segurança antes de produção.
 

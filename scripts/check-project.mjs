@@ -59,6 +59,9 @@ for (const [label, ok] of [
   ["Seat limits are enforced by a database trigger", seats.includes("before insert on public.company_members") && seats.includes("v_member_count >= v_max_users")],
   ["Seat limit checks serialize concurrent additions", seats.includes("for update")],
   ["Expired trials cannot add members", seats.includes("v_trial_ends_at <= now()")],
+  ["Workspace export generates CSV with finance, CRM and task records", read("../index.html").includes("text/csv;charset=utf-8") && read("../index.html").includes("vytron-workspace-")],
+  ["Refresh action requests cloud data reload", read("../index.html").includes("window.vytronData?.reload")],
+  ["Keyboard shortcuts are discoverable in the interface", read("../index.html").includes("Mostrar atalhos de teclado")],
 ]) {
   if (ok) pass(label);
   else fail(label);

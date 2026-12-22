@@ -41,6 +41,7 @@ for (const [label, ok] of [
   ["Cache isolado por workspace", data.includes("prepareWorkspaceCache(companyId)")],
   ["IA exige JWT válido", ai.includes("supabase.auth.getUser(jwt)")],
   ["IA verifica associação ao workspace", ai.includes('.eq("user_id", authData.user.id)')],
+  ["IA detecta limite de registros antes de calcular", ai.includes("finance.length > 1000") && ai.includes(".limit(1001)")],
   ["IA não contém chave service_role", !ai.includes("SERVICE_ROLE") && !ai.includes("service_role")],
   ["Tabelas principais ativam RLS", ["companies", "company_members", "customers", "opportunities", "financial_transactions", "tasks"].every((name) => schema.includes("alter table public." + name + " enable row level security"))],
   ["Helpers privados de segurança existem", hardening.includes("private.is_company_member") && hardening.includes("private.has_company_role")],

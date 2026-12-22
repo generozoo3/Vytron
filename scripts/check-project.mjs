@@ -37,6 +37,7 @@ const hardening = read("../supabase/migrations/0002_security_hardening.sql");
 for (const [label, ok] of [
   ["Auth usa Supabase signInWithPassword", auth.includes("signInWithPassword")],
   ["Auth informa a confirmação de e-mail", auth.includes("Verifique seu e-mail para confirmar")],
+  ["Auth explica limite de e-mail em português", auth.includes("limite temporário de envios")],
   ["Dados filtrados pelo company_id", data.includes('.eq("company_id", companyId)')],
   ["Cache isolado por workspace", data.includes("prepareWorkspaceCache(companyId)")],
   ["IA exige JWT válido", ai.includes("supabase.auth.getUser(jwt)")],

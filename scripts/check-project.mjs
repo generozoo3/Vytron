@@ -34,6 +34,7 @@ const ai = read("../supabase/functions/vytron-ai/index.ts");
 const schema = read("../supabase/migrations/0001_initial_schema.sql");
 const hardening = read("../supabase/migrations/0002_security_hardening.sql");
 const subscriptions = read("../supabase/migrations/0003_saas_subscription_foundation.sql");
+const quota = read("../supabase/migrations/0004_monthly_ai_quota.sql");
 
 for (const [label, ok] of [
   ["Auth usa Supabase signInWithPassword", auth.includes("signInWithPassword")],
@@ -51,6 +52,9 @@ for (const [label, ok] of [
   ["New workspaces receive a START trial", subscriptions.includes("assign_default_company_subscription") && subscriptions.includes("values (new.id, 'start', 'trialing')")],
   ["Browser cannot write subscription records", subscriptions.includes("revoke insert, update, delete on public.company_subscriptions from anon, authenticated")],
   ["Feature checks require workspace membership", subscriptions.includes("private.is_company_member(target_company)")],
+  ["AI requests consume a monthly server-side quota", ai.includes("supabase.rpc(\"consume_ai_request\"") && quota.includes("used_count < v_limit")],
+  ["AI quota RPC checks workspace membership", quota.includes("private.is_company_member(target_company)")],
+  ["AI usage table is not directly accessible", quota.includes("revoke all on public.ai_usage_monthly from public, anon, authenticated")],
 ]) {
   if (ok) pass(label);
   else fail(label);

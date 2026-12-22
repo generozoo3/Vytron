@@ -1,55 +1,54 @@
 # VYTRON — base técnica
 
-A VYTRON está evoluindo de um protótipo estático para uma aplicação SaaS multiempresa.
+A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS multiempresa.
 
-## Estado atual
-- O site no GitHub Pages é uma demonstração front-end.
-- CRM, lançamentos financeiros, tarefas e relatórios usam armazenamento local do navegador.
-- Os registros locais não sincronizam entre dispositivos nem são compartilhados entre funcionários.
-- Não há autenticação nem backend ativo no site publicado.
+## Estado atual do projeto
 
-## Arquitetura planejada
-- Frontend: interface web responsiva existente.
-- Backend e identidade: Supabase (PostgreSQL + Auth).
-- Isolamento: company_id em cada registro empresarial e Row Level Security (RLS).
-- Segredos: somente em ambiente servidor/gerenciador de segredos. Nunca incluir service-role key, senha ou chave privada no JavaScript público.
-- GitHub Pages sozinho não executa backend privado; o deploy futuro precisará de hospedagem com variáveis de ambiente e endpoints protegidos.
+- Frontend responsivo publicado pelo GitHub Pages.
+- Supabase JS v2 carregado no navegador.
+- Cadastro, login, sessão e saída por Supabase Auth.
+- Onboarding inicial para criar e selecionar um workspace empresarial.
+- CRM, lançamentos financeiros e tarefas possuem integração inicial com tabelas Supabase.
+- A visão geral e os relatórios calculam indicadores a partir dos registros carregados do workspace ativo.
+- O navegador mantém um cache temporário dos registros para renderizar os módulos; o banco Supabase é a fonte de sincronização.
+- O módulo de Inteligência IA ainda é uma estrutura visual, sem modelo de IA conectado.
 
-## Primeira migração
-O arquivo supabase/migrations/0001_initial_schema.sql cria empresas, membros, clientes, oportunidades, receitas/despesas, tarefas, índices, timestamps e políticas RLS.
+## Banco de dados e migrações
 
-A migração permite que uma conta autenticada crie uma empresa com owner_id igual ao próprio usuário e insira sua primeira associação como owner. O convite de outros membros deve ser implementado no servidor, com validação de permissões; não abrir uma política pública de autoatribuição de papéis.
+- `supabase/migrations/0001_initial_schema.sql`: empresas, membros, clientes, oportunidades, lançamentos financeiros, tarefas, índices, timestamps e políticas RLS.
+- `supabase/migrations/0002_security_hardening.sql`: move helpers `SECURITY DEFINER` para o schema `private`, atualiza as políticas e adiciona índices.
+- As migrações já foram executadas pelo responsável no projeto Supabase, conforme o retorno de sucesso compartilhado durante a configuração. A consulta de verificação mostrou as duas funções privadas esperadas com `security_definer = true`.
+- Não executar novamente a migração 0001 em um banco já inicializado.
 
-## Migrações
-- `0001_initial_schema.sql`: cria a estrutura inicial e as políticas RLS.
-- `0002_security_hardening.sql`: move as funções auxiliares `SECURITY DEFINER` para o schema `private`, atualiza as políticas que as utilizam e adiciona índices para chaves estrangeiras.
-- Em um projeto novo, aplique as migrações em ordem (`0001` e depois `0002`).
-- Se `0001` já foi executada neste projeto Supabase, aplique somente `0002` no SQL Editor. Não execute `0001` novamente. A versão atual de `0002` pode ser reaplicada para corrigir a permissão de execução das funções privadas de RLS.
+## Arquivos principais
 
-## Preparação do ambiente
-1. Crie um projeto Supabase separado para desenvolvimento.
-2. Abra o SQL Editor e revise/aplique as migrações na ordem indicada acima.
-3. Configure autenticação por e-mail e as políticas do projeto.
-4. Para desenvolvimento local, use variáveis em .env.local (não versionado): SUPABASE_URL e SUPABASE_ANON_KEY.
-5. Nunca use a chave service_role no navegador ou neste repositório.
-6. Antes de produção, teste RLS com usuários e papéis diferentes, convites, isolamento entre empresas, validação, logs e recuperação de conta.
+- `index.html`: interface, navegação, módulos, indicadores e exportação.
+- `supabase-config.js`: URL do projeto e publishable key pública.
+- `supabase-auth.js`: autenticação, sessão, criação e seleção de workspace.
+- `vytron-data.js`: leitura e gravação de CRM, financeiro e tarefas no Supabase.
+- `supabase/migrations/`: estrutura do banco e políticas de segurança.
 
-## Próximas entregas
-1. Escolher hospedagem para frontend e backend.
-2. Criar autenticação e onboarding de empresa.
-3. Implementar convites e gestão de membros no servidor.
-4. Migrar CRM, financeiro e tarefas para tabelas protegidas por RLS.
-5. Implementar auditoria, backup, limites e monitoramento.
-6. Liberar dados reais somente após revisão e testes de segurança.
+## Segurança e limites conhecidos
 
-## Segurança
-Esta migração é uma fundação inicial, não uma certificação nem um produto pronto para produção. As políticas precisam ser testadas antes de guardar dados reais.
+- A publishable key pode ser usada no frontend; nunca colocar `service_role`, senhas, tokens privados ou segredos no repositório.
+- O isolamento multiempresa depende das políticas RLS e deve ser testado com usuários e papéis diferentes antes de produção.
+- A criação inicial do workspace é feita pelo proprietário autenticado. Convites e gestão de outros membros ainda precisam de fluxo servidor validado.
+- A integração atual precisa de testes funcionais no navegador: cadastro/confirmacão de e-mail, login, criação e troca de workspace, CRUD de oportunidades, lançamentos e tarefas.
+- O serviço de e-mail padrão do Supabase está sujeito a limites; configurar SMTP próprio antes de uma operação com usuários reais.
+- GitHub Pages serve arquivos estáticos. Recursos privados de servidor, integrações com IA e segredos exigirão backend/hospedagem apropriada.
+- Ainda não há auditoria completa, política de backup operacional, monitoramento, recuperação de conta testada ou revisão independente de segurança.
+- Não usar dados pessoais ou financeiros reais até concluir os testes e a revisão de segurança.
 
+## Próximas etapas
 
-## Integração inicial de autenticação
-- O frontend carrega Supabase JS v2 pelo CDN.
-- `supabase-config.js` contém somente a URL do projeto e a publishable key, que é destinada ao uso público no navegador.
-- `supabase-auth.js` adiciona cadastro por e-mail/senha, login, estado de sessão, saída e onboarding inicial para criar/selecionar uma empresa.
-- A autenticação precisa ser testada no projeto Supabase. Se a confirmação de e-mail estiver habilitada, a pessoa deverá confirmar o endereço antes de entrar.
-- O onboarding inicial permite criar e selecionar um workspace/empresa e registra o proprietário em `company_members`. A seleção ativa fica guardada apenas no navegador.
-- O login e o onboarding não significam que a sincronização dos módulos já esteja concluída. CRM, financeiro e tarefas continuam em armazenamento local até a próxima integração.
+1. Testar autenticação e confirmação de e-mail com URL de produção.
+2. Testar operações de CRM, financeiro e tarefas em um workspace de teste.
+3. Concluir dashboard, filtros por período e relatórios exportáveis.
+4. Implementar gestão de perfil, membros e convites com validação no servidor.
+5. Implementar o módulo de Inteligência IA com backend e limites de uso.
+6. Configurar SMTP, recuperação de conta, auditoria, backups e monitoramento.
+7. Migrar para hospedagem com backend protegido e executar testes de segurança antes de produção.
+
+## Ambiente local
+
+Para desenvolvimento, usar variáveis de ambiente locais e nunca versionar arquivos com segredos. A configuração pública do Supabase deve conter somente URL e publishable key.

@@ -60,15 +60,22 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 
 ## Próximas etapas
 
-1. Implantar a Edge Function `vytron-ai` e configurar a chave privada do provedor como secret no Supabase.
-2. Testar autenticação e confirmação de e-mail com a URL de produção.
-3. Testar operações de CRM, financeiro e tarefas em um workspace de teste.
-4. Implementar checkout, webhook assinado e gestão de assinatura no servidor, com um provedor de pagamentos adequado.
-5. Criar e testar o fluxo seguro de convites/gestão de membros; o banco já bloqueia inserções acima do limite do plano.
-6. Implementar gestão de perfil, membros e convites com validação no servidor.
-7. Validar o contador mensal de IA em ambiente de teste, incluindo concorrência, expiração de avaliação e troca de mês.\n8. Adicionar monitoramento e controles de custo para a IA.
-8. Configurar SMTP, recuperação de conta, auditoria e backups.
-9. Executar testes de segurança e revisão antes de produção.
+1. Revisar e aplicar as migrações 0003, 0004 e 0005 no Supabase de desenvolvimento, na ordem correta.
+2. Implantar a Edge Function `vytron-ai` e configurar a chave privada do provedor como secret no Supabase.
+3. Testar autenticação, confirmação de e-mail, operações CRUD e isolamento entre workspaces.
+4. Testar limites de usuários, avaliação expirada e quota mensal da IA.
+5. Implementar checkout, webhooks assinados e gestão de assinatura no servidor.
+6. Criar o fluxo seguro de convites e gestão de membros com validação no servidor.
+7. Adicionar monitoramento, SMTP, recuperação de conta, auditoria e backups.
+8. Executar testes de segurança e revisão independente antes de produção.
+
+## Preparação para lançamento
+
+Consulte [docs/launch-readiness.md](docs/launch-readiness.md) para a sequência de implantação, configuração da IA e checklist de validação. O documento diferencia claramente o que está no repositório do que ainda depende de configuração e testes externos.
+
+## Exportação de dados
+
+O botão **Exportar resumo** gera um CSV com os registros atualmente carregados no workspace (financeiro, oportunidades e tarefas). A exportação não substitui backup e não inclui dados que ainda não tenham sido sincronizados no navegador.
 
 ## Verificações locais
 

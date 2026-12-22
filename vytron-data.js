@@ -28,6 +28,18 @@
   let activeCompanyId = null;
   let syncVersion = 0;
 
+  const cacheCompanyKey = "vytron_data_company_v1";
+  function clearWorkspaceCache() {
+    write(keys.leads, []);
+    write(keys.finance, []);
+    write(keys.tasks, []);
+  }
+  function prepareWorkspaceCache(companyId) {
+    const cachedCompanyId = localStorage.getItem(cacheCompanyKey);
+    if (cachedCompanyId !== companyId) clearWorkspaceCache();
+    localStorage.setItem(cacheCompanyKey, companyId);
+  }
+
   const read = key => {
     try {
       const value = JSON.parse(localStorage.getItem(key) || "[]");
@@ -63,6 +75,7 @@
 
   async function loadWorkspaceData(companyId) {
     if (!companyId) return;
+    prepareWorkspaceCache(companyId);
     const version = ++syncVersion;
     try {
       const [customersResult, opportunitiesResult, financeResult, tasksResult] = await Promise.all([
@@ -262,9 +275,8 @@
     activeCompanyId = nextId;
     syncVersion++;
     if (!nextId) {
-      write(keys.leads, []);
-      write(keys.finance, []);
-      write(keys.tasks, []);
+      clearWorkspaceCache();
+      localStorage.removeItem(cacheCompanyKey);
       refresh();
       return;
     }
@@ -276,9 +288,8 @@
     activeCompanyId = initialCompanyId;
     loadWorkspaceData(initialCompanyId);
   } else {
-    write(keys.leads, []);
-    write(keys.finance, []);
-    write(keys.tasks, []);
+    clearWorkspaceCache();
+    localStorage.removeItem(cacheCompanyKey);
   }
 
   window.vytronData = Object.freeze({

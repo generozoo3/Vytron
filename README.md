@@ -41,6 +41,7 @@ A VYTRON está evoluindo de um protótipo de gestão para uma plataforma SaaS mu
 - A Edge Function usa o JWT do usuário e RLS; não usa `service_role`.
 - A IA envia ao provedor somente totais financeiros e contagens por etapa/tarefas, sem nomes de clientes, títulos de oportunidades ou descrições de tarefas.
 - A Edge Function valida o tamanho e o formato da solicitação, verifica a associação do usuário ao workspace e encerra chamadas ao provedor após 25 segundos. Isso reduz riscos de abuso e espera excessiva, mas não substitui limites de uso por conta.
+- O cache local de CRM, financeiro e tarefas é limpo ao trocar de workspace ou sair da conta, evitando que registros antigos apareçam enquanto os dados da nova empresa são carregados.
 - Para ativar a IA, implantar `supabase/functions/vytron-ai/index.ts` no projeto Supabase e configurar `OPENAI_API_KEY` como secret da Edge Function. Nunca colocar essa chave no GitHub, no frontend, em mensagens ou em `supabase-config.js`.
 - A chamada à IA pode gerar custos no provedor; configurar limites e acompanhar uso antes de disponibilizar para outras pessoas.
 - Ainda não há auditoria completa, política de backup operacional, monitoramento, recuperação de conta testada ou revisão independente de segurança.

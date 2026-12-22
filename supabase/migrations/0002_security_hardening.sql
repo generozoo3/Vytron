@@ -104,10 +104,9 @@ create policy tasks_delete_admin on public.tasks for delete to authenticated
 using (private.has_company_role(company_id, array['owner','admin']::public.member_role[]));
 
 -- Remove the old helpers from the exposed public schema after policies switch.
-revoke all on function public.is_company_member(uuid) from public, anon, authenticated;
-revoke all on function public.has_company_role(uuid, public.member_role[]) from public, anon, authenticated;
-drop function public.is_company_member(uuid);
-drop function public.has_company_role(uuid, public.member_role[]);
+-- Drop legacy public helpers if they still exist. IF EXISTS keeps this migration rerunnable.
+drop function if exists public.is_company_member(uuid);
+drop function if exists public.has_company_role(uuid, public.member_role[]);
 
 -- Add indexes for foreign-key columns not covered by existing leading indexes.
 create index if not exists companies_owner_id_idx on public.companies(owner_id);

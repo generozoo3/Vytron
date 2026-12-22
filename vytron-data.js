@@ -27,7 +27,6 @@
   );
   let activeCompanyId = null;
   let syncVersion = 0;
-  let syncing = false;
 
   const read = key => {
     try {
@@ -63,9 +62,8 @@
   }
 
   async function loadWorkspaceData(companyId) {
-    if (!companyId || syncing) return;
+    if (!companyId) return;
     const version = ++syncVersion;
-    syncing = true;
     try {
       const [customersResult, opportunitiesResult, financeResult, tasksResult] = await Promise.all([
         client.from("customers").select("id,name").eq("company_id", companyId),
@@ -102,8 +100,6 @@
       refresh();
     } catch (error) {
       if (version === syncVersion) errorMessage(error);
-    } finally {
-      if (version === syncVersion) syncing = false;
     }
   }
 

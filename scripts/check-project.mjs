@@ -35,6 +35,7 @@ const schema = read("../supabase/migrations/0001_initial_schema.sql");
 const hardening = read("../supabase/migrations/0002_security_hardening.sql");
 const subscriptions = read("../supabase/migrations/0003_saas_subscription_foundation.sql");
 const quota = read("../supabase/migrations/0004_monthly_ai_quota.sql");
+const seats = read("../supabase/migrations/0005_company_member_limits.sql");
 
 for (const [label, ok] of [
   ["Auth usa Supabase signInWithPassword", auth.includes("signInWithPassword")],
@@ -55,6 +56,9 @@ for (const [label, ok] of [
   ["AI requests consume a monthly server-side quota", ai.includes("supabase.rpc(\"consume_ai_request\"") && quota.includes("used_count < v_limit")],
   ["AI quota RPC checks workspace membership", quota.includes("private.is_company_member(target_company)")],
   ["AI usage table is not directly accessible", quota.includes("revoke all on public.ai_usage_monthly from public, anon, authenticated")],
+  ["Seat limits are enforced by a database trigger", seats.includes("before insert on public.company_members") && seats.includes("v_member_count >= v_max_users")],
+  ["Seat limit checks serialize concurrent additions", seats.includes("for update")],
+  ["Expired trials cannot add members", seats.includes("v_trial_ends_at <= now()")],
 ]) {
   if (ok) pass(label);
   else fail(label);

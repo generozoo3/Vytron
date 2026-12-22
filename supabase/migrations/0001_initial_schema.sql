@@ -77,12 +77,11 @@ revoke all on function public.has_company_role(uuid, public.member_role[]) from 
 grant execute on function public.is_company_member(uuid) to authenticated;
 grant execute on function public.has_company_role(uuid, public.member_role[]) to authenticated;
 
--- Trigger-only helper; it does not need direct API execution.
-revoke all on function public.set_updated_at() from public, anon, authenticated;
-
+-- Trigger-only helper; define it before restricting direct execution.
 create or replace function public.set_updated_at()
 returns trigger language plpgsql set search_path=''
-as $$ begin new.updated_at=now(); return new; end; $$;
+as $ begin new.updated_at=now(); return new; end; $;
+revoke all on function public.set_updated_at() from public, anon, authenticated;
 
 create trigger companies_updated_at before update on public.companies for each row execute function public.set_updated_at();
 create trigger customers_updated_at before update on public.customers for each row execute function public.set_updated_at();

@@ -55,7 +55,7 @@ ${company?'<p class="crm-help">Workspace ativo: '+esc(company.name)+'</p>':'<p c
 function moreView(){return `<section class="card" style="max-width:760px"><div class="card-head"><strong>Outras áreas do VYTRON</strong><span class="tag">Navegação</span></div><div class="grid">
 <button class="card" type="button" data-more-target="operations" style="text-align:left;cursor:pointer"><strong>⌘ Operações</strong><small> Tarefas e acompanhamento operacional.</small></button>
 <button class="card" type="button" data-more-target="reports" style="text-align:left;cursor:pointer"><strong>▤ Relatórios</strong><small> Indicadores e exportação de dados.</small></button>
-<button class="card" type="button" data-more-target="settings" style="text-align:left;cursor:pointer"><strong>⚙ Configurações</strong><small> Workspace, conta e permissões.</small></button>
+<button class="card" type="button" data-more-target="subscriptions" style="text-align:left;cursor:pointer"><strong>◇ Planos e assinaturas</strong><small> Consulte os planos e a assinatura do workspace.</small></button><button class="card" type="button" data-more-target="settings" style="text-align:left;cursor:pointer"><strong>⚙ Configurações</strong><small> Workspace, conta e permissões.</small></button>
 </div></section>`;}
 function subscriptionView(){
 const company=window.vytronWorkspace?.company;

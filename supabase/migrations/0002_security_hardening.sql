@@ -29,6 +29,9 @@ $$;
 
 revoke all on function private.is_company_member(uuid) from public, anon, authenticated;
 revoke all on function private.has_company_role(uuid, public.member_role[]) from public, anon, authenticated;
+-- RLS policies invoke these helpers as the authenticated caller.
+grant execute on function private.is_company_member(uuid) to authenticated;
+grant execute on function private.has_company_role(uuid, public.member_role[]) to authenticated;
 grant execute on function private.is_company_member(uuid) to authenticated;
 grant execute on function private.has_company_role(uuid, public.member_role[]) to authenticated;
 
